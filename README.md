@@ -11,7 +11,7 @@
 2. [What the project does](#2-what-the-project-does)
 3. [The story it tells](#3-the-story-it-tells)
 4. [Architecture](#4-architecture)
-5. [Screenshots](#5-screenshots)
+5. [Screenshots](#5-screenshots)X
 6. [How each part works](#6-how-each-part-works)
 7. [The AI analyst (and why it is safe)](#7-the-ai-analyst-and-why-it-is-safe)
 8. [Security design](#8-security-design)
@@ -113,7 +113,7 @@ flowchart LR
   CC --> T2[Output guard + audit log] --> A[Answer]
 ```
 
-## 5. Screenshots
+## 5. ScreenshotsX
 
 > Add your own screenshots to `docs/screenshots/` using the exact file names below. Before adding any, crop or blur your email, tenant ID and URL, and never show a token. Open each file once to check it.
 
