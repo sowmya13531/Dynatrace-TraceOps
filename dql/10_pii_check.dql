@@ -1,0 +1,6 @@
+// DAY-3 EXPERIMENT (OpenPipeline masking): count lines that still contain the fake email.
+// Before the rule: > 0.  After the rule is active and you send a NEW run: new lines should be 0.
+fetch logs, from: now()-{{WINDOW}}
+| filter lab.project == "dtlab" and contains(content, "@example.invalid")
+{{RUN_FILTER}}
+| summarize lines_with_email = count(), by:{lab.run_id}

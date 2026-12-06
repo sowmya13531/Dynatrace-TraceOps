@@ -1,0 +1,99 @@
+
+# ==============================
+# Python Virtual Environments
+# ==============================
+.venv/
+venv/
+env/
+ENV/
+.venv*/
+
+# ==============================
+# Environment Variables / Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+.flaskenv
+
+# ==============================
+# Python Cache Files
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# ==============================
+# Build and Distribution
+# ==============================
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+.Python
+
+# ==============================
+# Testing and Coverage
+# ==============================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# ==============================
+# IDE and Editor Files
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# Logs and Temporary Files
+# ==============================
+*.log
+logs/
+*.tmp
+temp/
+tmp/
+
+# ==============================
+# OS Generated Files
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Jupyter Notebook
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Database Files
+# ==============================
+*.sqlite
+*.sqlite3
+*.db
+
+# ==============================
+# Model and Large Generated Files
+# ==============================
+*.pt
+*.pth
+*.h5
+*.onnx
+*.safetensors
+
+# ==============================
+# Other
+# ==============================
+.cache/
+.mypy_cache/
+.ruff_cache/

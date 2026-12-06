@@ -1,0 +1,6 @@
+// Payment latency p50 / p95 per minute (line chart). The incident is a big jump.
+fetch logs, from: now()-{{WINDOW}}
+| filter lab.project == "dtlab" and service.name == "payment" and isNotNull(duration_ms)
+{{RUN_FILTER}}
+| fieldsAdd duration = toDouble(duration_ms)
+| makeTimeseries p50 = percentile(duration, 50), p95 = percentile(duration, 95), interval: 1m
