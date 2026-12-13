@@ -1,0 +1,5 @@
+// SCREENSHOT 2a - errors per minute, one line per service (line chart).
+fetch logs, from: now()-{{WINDOW}}
+| filter lab.project == "dtlab" and loglevel == "ERROR"
+{{RUN_FILTER}}
+| makeTimeseries errors = count(), interval: 1m, by:{service.name}

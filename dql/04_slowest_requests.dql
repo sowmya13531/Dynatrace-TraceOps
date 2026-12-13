@@ -1,0 +1,8 @@
+// SCREENSHOT 2c - 20 slowest requests (table).
+fetch logs, from: now()-{{WINDOW}}
+| filter lab.project == "dtlab" and isNotNull(duration_ms)
+{{RUN_FILTER}}
+| fieldsAdd duration = toDouble(duration_ms)
+| sort duration desc
+| limit 20
+| fields timestamp, service.name, http.route, http.status_code, duration, order.id, shop.release

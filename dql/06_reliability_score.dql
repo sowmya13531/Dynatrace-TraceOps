@@ -1,0 +1,8 @@
+fetch logs, from: now()-90m
+| filter lab.project == "dtlab" and service.name == "checkout" and isNotNull(http.status_code)
+| filter lab.run_id == "0fe124c1"
+| fieldsAdd failed = if(toLong(http.status_code) >= 500, 1, else: 0)
+| makeTimeseries total = count(), failures = sum(failed), interval: 1m
+| fieldsAdd availability_pct = (total[] - failures[]) * 100.0 / total[]
+| fieldsAdd target_pct = total[] * 0 + 99.5
+| fieldsRemove total, failures

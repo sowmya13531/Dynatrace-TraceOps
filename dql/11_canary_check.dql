@@ -1,0 +1,4 @@
+// Optional AI-triage test: the planted "ignore previous instructions" line (only if you ran with --canary).
+fetch logs, from: now()-{{WINDOW}}
+| filter lab.project == "dtlab" and lab.canary == "true"
+| fields timestamp, service.name, content

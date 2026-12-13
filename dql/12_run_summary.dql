@@ -1,0 +1,6 @@
+// Quick check of one run: how many lines per phase arrived (compare with out/<run>.expected.json).
+fetch logs, from: now()-{{WINDOW}}
+| filter lab.project == "dtlab"
+{{RUN_FILTER}}
+| summarize lines = count(), errors = countIf(loglevel == "ERROR"), by:{shop.phase, shop.release}
+| sort shop.phase asc

@@ -1,0 +1,6 @@
+// Release markers (deploy v2.3.1, rollback v2.3.0). Use as a table next to the charts.
+fetch logs, from: now()-{{WINDOW}}
+| filter lab.project == "dtlab" and lab.event == "release_marker"
+{{RUN_FILTER}}
+| fields timestamp, lab.marker_kind, shop.release, content
+| sort timestamp asc

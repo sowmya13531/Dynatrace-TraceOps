@@ -1,0 +1,7 @@
+// SCREENSHOT 2b - top error reasons (table or bar chart).
+fetch logs, from: now()-{{WINDOW}}
+| filter lab.project == "dtlab" and loglevel == "ERROR"
+{{RUN_FILTER}}
+| summarize occurrences = count(), by:{service.name, error.reason}
+| sort occurrences desc
+| limit 10

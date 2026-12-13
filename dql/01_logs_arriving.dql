@@ -1,0 +1,6 @@
+// SCREENSHOT 1 - "Are my fake logs arriving?"  Notebook section 1 (table).
+fetch logs, from: now()-{{WINDOW}}
+| filter lab.project == "dtlab"
+{{RUN_FILTER}}
+| summarize logs = count(), first_seen = min(timestamp), last_seen = max(timestamp), by:{service.name, loglevel}
+| sort service.name asc

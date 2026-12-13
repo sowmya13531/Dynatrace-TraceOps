@@ -1,0 +1,6 @@
+// Used by the local summary script.
+fetch logs, from: now()-{{WINDOW}}
+| filter lab.project == "dtlab" and service.name == "payment" and isNotNull(duration_ms)
+{{RUN_FILTER}}
+| fieldsAdd duration = toDouble(duration_ms)
+| summarize p95_ms = percentile(duration, 95), by:{shop.phase}

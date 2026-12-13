@@ -1,0 +1,7 @@
+// SCREENSHOT 5 - before / during / after the release (table or bar chart).
+fetch logs, from: now()-{{WINDOW}}
+| filter lab.project == "dtlab" and service.name == "checkout" and isNotNull(http.status_code)
+{{RUN_FILTER}}
+| summarize checkout_requests = count(), failed = countIf(toLong(http.status_code) >= 500), by:{shop.phase, shop.release}
+| fieldsAdd availability_pct = round((checkout_requests - failed) * 100.0 / checkout_requests, decimals: 2)
+| sort shop.phase asc
